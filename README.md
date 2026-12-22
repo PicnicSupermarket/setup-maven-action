@@ -78,6 +78,10 @@ So we can use for action:
 |---------------|---------------|---------|
 | maven-version | maven-version | 3.10.3  |
 
+If the requested Maven version is not preinstalled on the runner, then it is downloaded once and cached with key
+`${{ inputs.cache-prefix }}maven-${{ runner.os }}-${{ runner.arch }}-${{ inputs.maven-version }}`.
+Of the cache params above, only `cache-enabled`, `cache-save` and `cache-prefix` apply to this cache entry.
+
 ## maven-settings-action
 
 | params                      | destination        |
